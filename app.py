@@ -15,6 +15,9 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///geofencing.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
 
+
+
+
 # Google Maps API Key
 GOOGLE_MAPS_API_KEY = "AIzaSyD_Km-S6efxQFiDFLll9tbGjAnCIY4hxEQ"
 
