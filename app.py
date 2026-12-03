@@ -6,6 +6,9 @@ import json
 import os
 from datetime import datetime
 import math
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 CORS(app)
@@ -18,8 +21,8 @@ db = SQLAlchemy(app)
 
 
 
-# Google Maps API Key
-GOOGLE_MAPS_API_KEY = "AIzaSyD_Km-S6efxQFiDFLll9tbGjAnCIY4hxEQ"
+# Google Maps API key is read from the environment (see .env.example)
+GOOGLE_MAPS_API_KEY = os.environ.get("GOOGLE_MAPS_API_KEY", "")
 
 # Database Models
 class Geofence(db.Model):
@@ -249,4 +252,4 @@ with app.app_context():
     db.create_all()
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app.run(debug=os.environ.get('FLASK_DEBUG', '0') == '1', host='0.0.0.0', port=5000)

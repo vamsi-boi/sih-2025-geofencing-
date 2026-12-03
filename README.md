@@ -39,7 +39,13 @@ A comprehensive offline geofencing application for tracking tourist locations an
    pip install -r requirements.txt
    ```
 
-2. **Run the Flask server:**
+2. **Add your Google Maps API key:**
+   ```bash
+   cp .env.example .env
+   ```
+   Then open `.env` and set `GOOGLE_MAPS_API_KEY` to your own key. The `.env` file is ignored by git, so the key is never committed.
+
+3. **Run the Flask server:**
    ```bash
    python app.py
    ```
@@ -150,7 +156,8 @@ The app uses the Google Maps API key provided in the code. Make sure to:
 
 ### Project Structure
 ```
-SIH 2025/
+sih-2025-geofencing-/
+├── .env.example          # Template for environment variables
 ├── app.py                 # Flask backend
 ├── requirements.txt       # Python dependencies
 ├── package.json          # Node.js dependencies
