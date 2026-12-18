@@ -188,7 +188,10 @@ def check_location():
             user_id=user_id,
             event_type=event_type,
             latitude=lat,
-            longitude=lng
+            longitude=lng,
+            # Set now: the column default is only applied when the row is saved,
+            # and the timestamp is read below before the commit
+            timestamp=datetime.utcnow()
         )
         db.session.add(event)
         events.append({
