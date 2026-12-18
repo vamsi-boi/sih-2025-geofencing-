@@ -3,6 +3,8 @@ import { Loader } from '@googlemaps/js-api-loader';
 import { Card, Row, Col, Button, Alert } from 'react-bootstrap';
 import { getGeofences, getTouristLocations } from '../services/api';
 
+/* global google */
+
 const MapView = ({ apiKey }) => {
   const mapRef = useRef(null);
   const [map, setMap] = useState(null);
@@ -184,17 +186,6 @@ const MapView = ({ apiKey }) => {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="text-center p-4">
-        <div className="spinner-border" role="status">
-          <span className="visually-hidden">Loading...</span>
-        </div>
-        <p className="mt-2">Loading map...</p>
-      </div>
-    );
-  }
-
   if (error) {
     return (
       <Alert variant="danger">
@@ -216,6 +207,15 @@ const MapView = ({ apiKey }) => {
               </Button>
             </Card.Header>
             <Card.Body>
+              {loading && (
+                <div className="text-center p-4">
+                  <div className="spinner-border" role="status">
+                    <span className="visually-hidden">Loading...</span>
+                  </div>
+                  <p className="mt-2">Loading map...</p>
+                </div>
+              )}
+              {/* Always rendered, so mapRef points to a real element when the map is created */}
               <div ref={mapRef} className="map-container"></div>
             </Card.Body>
           </Card>

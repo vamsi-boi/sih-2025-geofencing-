@@ -13,8 +13,9 @@ function App() {
   useEffect(() => {
     const loadConfig = async () => {
       try {
-        const config = await getConfig();
-        setApiKey(config.google_maps_api_key);
+        // Axios puts the response body in .data
+        const { data } = await getConfig();
+        setApiKey(data.google_maps_api_key);
       } catch (error) {
         console.error('Failed to load config:', error);
       }
