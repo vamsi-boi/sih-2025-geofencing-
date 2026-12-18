@@ -1,6 +1,6 @@
 # Geofencing App - SIH 2025
 
-A comprehensive offline geofencing application for tracking tourist locations and managing geofences. This app allows you to create virtual boundaries and monitor when tourists enter or exit these areas.
+A geofencing application for tracking tourist locations and managing geofences. Data is stored locally in SQLite, but the map itself needs an internet connection for Google Maps. This app allows you to create virtual boundaries and monitor when tourists enter or exit these areas.
 
 ## Features
 
@@ -8,7 +8,7 @@ A comprehensive offline geofencing application for tracking tourist locations an
 - 🎯 **Geofence Management** - Create, view, and delete circular and polygon geofences
 - 📍 **Real-time Location Tracking** - Track tourist locations and detect geofence events
 - 📊 **Event Logging** - Monitor enter/exit events with detailed timestamps
-- 💾 **Offline Database** - SQLite database for storing all data locally
+- 💾 **Local Database** - SQLite database for storing all data locally
 - 🔄 **Real-time Updates** - Live tracking and event detection
 
 ## Technology Stack
@@ -73,7 +73,7 @@ A comprehensive offline geofencing application for tracking tourist locations an
 - Use "My Location" button to center map on your position
 
 ### 2. Manage Geofences
-- Create new circular or polygon geofences
+- Create new circular geofences from the form (polygon geofences can be created through the API; the form doesn't yet have a way to enter polygon points)
 - Set center coordinates and radius
 - Use "Use My Location" to get current coordinates
 - View and delete existing geofences
