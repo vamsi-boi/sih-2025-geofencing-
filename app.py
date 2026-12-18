@@ -85,7 +85,10 @@ def check_geofence_status(lat, lng, geofence):
         return point_in_circle(lat, lng, geofence.center_lat, geofence.center_lng, geofence.radius)
     elif geofence.geofence_type == 'polygon':
         if geofence.polygon_coords:
-            polygon_coords = json.loads(geofence.polygon_coords)
+            points = json.loads(geofence.polygon_coords)
+            # The map sends points as {"lat": ..., "lng": ...}, but ray casting
+            # needs (x, y) pairs, which are (lng, lat)
+            polygon_coords = [(p['lng'], p['lat']) if isinstance(p, dict) else tuple(p) for p in points]
             return point_in_polygon(lat, lng, polygon_coords)
     return False
 
